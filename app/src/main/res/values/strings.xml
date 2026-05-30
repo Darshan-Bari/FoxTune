@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">FoxTune</string>
+    <string name="app_brand">FoxTune</string>
+    <string name="app_tagline">Your music, uninterrupted.</string>
+    <string name="add_service">+ Add Service</string>
+    <string name="settings">Settings</string>
+    <string name="filter_lists">Ad filter lists</string>
+    <string name="filters_last_updated">Last updated: %1$s</string>
+    <string name="filters_never_updated">Never updated (using bundled rules)</string>
+    <string name="update_filters">Update Filters</string>
+    <string name="updating_filters">Updating…</string>
+    <string name="filters_updated">Filter lists updated.</string>
+    <string name="about_blurb">FoxTune opens music streaming sites in a full-screen browser with ad blocking enabled. Ad domains are blocked at the network level. Log in with your existing accounts — your credentials stay on-device.</string>
+</resources>
