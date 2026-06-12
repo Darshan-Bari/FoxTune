@@ -67,6 +67,7 @@ class AdBlocker(context: Context, private val prefs: AppPreferences) {
 
     private fun shouldBlock(url: String): Boolean {
         val host = Uri.parse(url).host?.lowercase()?.removePrefix("www.") ?: return false
+        if (MEDIA_ALLOWLIST.contains(host)) return false
         if (blockedDomains.contains(host)) return true
         val parts = host.split(".")
         for (i in 1 until parts.size - 1) {
@@ -76,7 +77,10 @@ class AdBlocker(context: Context, private val prefs: AppPreferences) {
     }
 
     /** CSS + JS injected after every page load to hide ad elements that slipped through. */
-    fun getCosmeticScript(): String = """
+    fun getCosmeticScript(url: String? = null): String {
+        if (url?.let(::isYouTubeCommunityPage) == true) return NOOP_SCRIPT
+
+        return """
         (function(){
           var s=document.createElement('style');
           s.textContent=`
@@ -95,10 +99,26 @@ class AdBlocker(context: Context, private val prefs: AppPreferences) {
           document.head.appendChild(s);
         })();
     """.trimIndent()
+    }
+
+    private fun isYouTubeCommunityPage(url: String): Boolean {
+        val parsed = runCatching { Uri.parse(url) }.getOrNull() ?: return false
+        val host = parsed.host?.lowercase()?.removePrefix("www.") ?: return false
+        if (host != "youtube.com" && host != "m.youtube.com") return false
+        return parsed.pathSegments.any { it.equals("community", ignoreCase = true) }
+    }
 
     companion object {
+        private const val NOOP_SCRIPT = "(function(){})();"
+
         private val EMPTY_RESPONSE
             get() = WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0)))
+
+        private val MEDIA_ALLOWLIST = setOf(
+            "audio-fa.scdn.co",
+            "gew1-accesspoint.spotify.com",
+            "yt3.ggpht.com",
+        )
 
         private val ALWAYS_BLOCK = setOf(
             "doubleclick.net","googlesyndication.com","googleadservices.com",

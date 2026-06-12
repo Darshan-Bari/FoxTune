@@ -18,8 +18,13 @@ data class MusicService(
     companion object {
         // Firefox Android UA — Spotify serves its full mobile web player to Firefox
         // (Chrome mobile gets the "Download the app" page instead)
-        private const val FIREFOX_MOBILE_UA =
+        private const val SPOTIFY_UA_FIREFOX =
             "Mozilla/5.0 (Android 14; Mobile; rv:124.0) Gecko/124.0 Firefox/124.0"
+
+        private const val SPOTIFY_UA_CHROME =
+            "Mozilla/5.0 (Linux; Android 14; Pixel 8) " +
+                "AppleWebKit/537.36 (KHTML, like Gecko) " +
+                "Chrome/124.0.0.0 Mobile Safari/537.36"
 
         val defaults = listOf(
             MusicService(
@@ -42,7 +47,7 @@ data class MusicService(
                 url         = "https://open.spotify.com/",
                 icon        = Icons.Default.LibraryMusic,
                 // Firefox UA gives proper mobile web player; Chrome UA redirects to app download
-                userAgent   = FIREFOX_MOBILE_UA,
+                userAgent   = SPOTIFY_UA_CHROME,
                 accentColor = 0xFF1DB954,
             ),
         )

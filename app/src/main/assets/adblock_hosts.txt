@@ -115,16 +115,13 @@ c.bing.com
 sp.analytics.yahoo.com
 
 # ── Spotify Ad Domains ───────────────────────────────────────────────────────
-audio-fa.scdn.co
 log.spotify.com
 crashdump.spotify.com
-gew1-accesspoint.spotify.com
 
 # ── YouTube / Google Video Ad Domains ────────────────────────────────────────
 # (Note: googlevideo.com serves video content — do NOT block)
 s0.2mdn.net
 video-stats.l.google.com
-yt3.ggpht.com
 
 # ── Generic Tracking Pixels & Beacons ────────────────────────────────────────
 ping.chartbeat.net
